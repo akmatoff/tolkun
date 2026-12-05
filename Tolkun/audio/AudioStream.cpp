@@ -89,16 +89,28 @@ int AudioStream::audioCallback(
     void* userData
 )
 {
-    auto* out = static_cast<float*>(output);
-    auto* audio = static_cast<AudioStream*>(userData);
+    constexpr int channelCount = 2;
 
+    // Get access to the AudioStream instance that opened this stream.
+    auto* audioStream = static_cast<AudioStream*>(userData);
+
+    // Interpret the output buffer as an array of 32-bit floating-point samples.
+    auto* outputSamples = static_cast<float*>(output);
+
+    // Generate audio frames.
     for (unsigned long i = 0; i < frameCount; ++i)
     {
-        float sample = static_cast<float>(audio->oscillator.nextSample());
-        
-        out[i * 2] = sample;
-        out[i * 2 + 1] = sample;
-    }
+        // Generate one sample from the oscillator.
+        float sample = static_cast<float>(audioStream->oscillator.nextSample());
+            
+        // Each stereo frame contains two samples: left and right;
+        const int leftChannelIndex = i * channelCount;
+        const int rightChannelIndex = leftChannelIndex + 1;
 
+        outputSamples[leftChannelIndex] = sample;
+        outputSamples[rightChannelIndex] = sample;
+    }
+       
+    // Tell PortAudio to continue requesting audio.
     return paContinue;
 }
