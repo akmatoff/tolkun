@@ -3,32 +3,25 @@
 
 #include "audio/Oscillator.h"
 #include "io/WavWriter.h"
+#include "audio/AudioDevice.h"
+#include "audio/AudioStream.h"
 
 int main()
 {
-    constexpr double sampleRate = 44100.0;
-    constexpr double duration = 3.0;
-    constexpr double frequency = 90;
-    constexpr double amplitude = 0.5;
+    AudioDevice::listDevices();
 
-    const int totalSamples = static_cast<int>(sampleRate * duration);
+    AudioStream audio;
 
-    Oscillator oscillator(sampleRate);
+    if (!audio.open())
+        return 1;
 
-    oscillator.setFrequency(frequency);
-    oscillator.setAmplitude(amplitude);
+    audio.start();
 
-    std::vector<double> samples;
-    samples.reserve(totalSamples);
+    std::cout << "Press Enter to exit...\n";
+    std::cin.get();
 
-    for (int i = 0; i < totalSamples; i++)
-    {
-        samples.push_back(oscillator.nextSample());
-    }
+    audio.stop();
+    audio.close();
 
-    const bool success = WavWriter::writeMono16("output/sine.wav", samples, sampleRate);
-
-    std::cout << (success ? "WAV file created successfully!\n" : "Failed to generate WAV!\n");
-
-    return success ? 0 : 1;
+    return 0;
 }

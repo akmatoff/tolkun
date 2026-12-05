@@ -139,11 +139,15 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="audio\AudioDevice.cpp" />
+    <ClCompile Include="audio\AudioStream.cpp" />
     <ClCompile Include="audio\Oscillator.cpp" />
     <ClCompile Include="io\WavWriter.cpp" />
     <ClCompile Include="Tolkun.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AudioStream.h" />
+    <ClInclude Include="audio\AudioDevice.h" />
     <ClInclude Include="audio\Oscillator.h" />
     <ClInclude Include="io\WavWriter.h" />
   </ItemGroup>
