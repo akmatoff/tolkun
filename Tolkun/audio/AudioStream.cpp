@@ -1,4 +1,5 @@
 #include "AudioStream.h"
+#include "MidiController.h"
 #include <iostream>
 
 bool AudioStream::open()
@@ -32,7 +33,7 @@ bool AudioStream::open()
         deviceInfo->defaultLowOutputLatency;
     outputParameters.hostApiSpecificStreamInfo = nullptr;
 
-    oscillator.setFrequency(440.0);
+    oscillator.setFrequency(MidiController::noteToFrequency(72));
     oscillator.setAmplitude(0.5);
 
     error = Pa_OpenStream(

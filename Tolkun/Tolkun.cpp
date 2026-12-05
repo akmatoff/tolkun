@@ -5,11 +5,10 @@
 #include "io/WavWriter.h"
 #include "audio/AudioDevice.h"
 #include "audio/AudioStream.h"
+#include "audio/MidiController.h"
 
 int main()
 {
-    AudioDevice::listDevices();
-
     AudioStream audio;
 
     if (!audio.open())

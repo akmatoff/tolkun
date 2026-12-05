@@ -141,6 +141,7 @@
   <ItemGroup>
     <ClCompile Include="audio\AudioDevice.cpp" />
     <ClCompile Include="audio\AudioStream.cpp" />
+    <ClCompile Include="audio\MidiController.cpp" />
     <ClCompile Include="audio\Oscillator.cpp" />
     <ClCompile Include="io\WavWriter.cpp" />
     <ClCompile Include="Tolkun.cpp" />
@@ -150,6 +151,7 @@
     <ClInclude Include="audio\AudioDevice.h" />
     <ClInclude Include="audio\Oscillator.h" />
     <ClInclude Include="io\WavWriter.h" />
+    <ClInclude Include="MidiController.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
