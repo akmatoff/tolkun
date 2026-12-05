@@ -1,6 +1,8 @@
 #include "AudioStream.h"
 #include "MidiController.h"
+#include "Waveform.h"
 #include <iostream>
+#include <numbers>
 
 bool AudioStream::open()
 {
@@ -33,8 +35,13 @@ bool AudioStream::open()
         deviceInfo->defaultLowOutputLatency;
     outputParameters.hostApiSpecificStreamInfo = nullptr;
 
-    oscillator.setFrequency(MidiController::noteToFrequency(72));
-    oscillator.setAmplitude(0.5);
+    oscillatorA.setFrequency(190.0);
+    oscillatorA.setAmplitude(0.25);
+    oscillatorA.setWaveform(Waveform::Sine);
+
+    oscillatorB.setFrequency(440.0);
+    oscillatorB.setAmplitude(0.25);
+    oscillatorB.setWaveform(Waveform::Sawtooth);
 
     error = Pa_OpenStream(
         &stream,
@@ -102,14 +109,17 @@ int AudioStream::audioCallback(
     for (unsigned long i = 0; i < frameCount; ++i)
     {
         // Generate one sample from the oscillator.
-        float sample = static_cast<float>(audioStream->oscillator.nextSample());
+        float oscillatorASample = static_cast<float>(audioStream->oscillatorA.nextSample());
+        float oscillatorBSample = static_cast<float>(audioStream->oscillatorB.nextSample());
             
         // Each stereo frame contains two samples: left and right;
         const int leftChannelIndex = i * channelCount;
         const int rightChannelIndex = leftChannelIndex + 1;
 
-        outputSamples[leftChannelIndex] = sample;
-        outputSamples[rightChannelIndex] = sample;
+        const float mixedSample = oscillatorASample + oscillatorBSample;
+
+        outputSamples[leftChannelIndex] = mixedSample;
+        outputSamples[rightChannelIndex] = mixedSample;
     }
        
     // Tell PortAudio to continue requesting audio.

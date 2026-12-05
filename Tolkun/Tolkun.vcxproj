@@ -150,6 +150,7 @@
     <ClInclude Include="AudioStream.h" />
     <ClInclude Include="audio\AudioDevice.h" />
     <ClInclude Include="audio\Oscillator.h" />
+    <ClInclude Include="audio\Waveform.h" />
     <ClInclude Include="io\WavWriter.h" />
     <ClInclude Include="MidiController.h" />
   </ItemGroup>

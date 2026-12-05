@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Waveform.h"
+
 class Oscillator
 {
 public:
@@ -7,16 +9,22 @@ public:
 
     void setFrequency(double frequency);
     void setAmplitude(double amplitude);
+    void setPhase(double phase);
+    void setWaveform(Waveform waveform);
 
     double nextSample();
 
 private:
+    Waveform waveform = Waveform::Sawtooth;
+
     double sampleRate;
     double frequency = 440.0;
     double amplitude = 0.5;
 
     double phase = 0.0;
     double phaseIncrement = 0.0;
+
+    double generateSample() const;
 
     void updatePhaseIncrement();
 };

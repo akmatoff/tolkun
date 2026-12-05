@@ -15,7 +15,8 @@ public:
 
 private:
     PaStream* stream = nullptr;
-    Oscillator oscillator{ 44100.0 };
+    Oscillator oscillatorA{ 44100.0 };
+    Oscillator oscillatorB{ 44100.0 };
 
     static int audioCallback(
         const void* input,
