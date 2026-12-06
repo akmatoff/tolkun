@@ -6,8 +6,10 @@
 #include "audio/AudioDevice.h"
 #include "audio/AudioStream.h"
 #include "audio/MidiController.h"
+#include "audio/Wavetable.h"
 
 int main()
+
 {
     AudioStream audio;
 

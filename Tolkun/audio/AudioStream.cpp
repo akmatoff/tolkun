@@ -35,13 +35,14 @@ bool AudioStream::open()
         deviceInfo->defaultLowOutputLatency;
     outputParameters.hostApiSpecificStreamInfo = nullptr;
 
-    oscillatorA.setFrequency(190.0);
+    oscillatorA.setFrequency(MidiController::noteToFrequency(40));
     oscillatorA.setAmplitude(0.25);
-    oscillatorA.setWaveform(Waveform::Sine);
+    oscillatorA.setWaveform(Waveform::Wavetable);
+    oscillatorA.setWavetablePosition(0.0);
 
-    oscillatorB.setFrequency(440.0);
+    oscillatorB.setFrequency(MidiController::noteToFrequency(52));
     oscillatorB.setAmplitude(0.25);
-    oscillatorB.setWaveform(Waveform::Sawtooth);
+    oscillatorB.setWaveform(Waveform::Sine);
 
     error = Pa_OpenStream(
         &stream,

@@ -1,4 +1,5 @@
 #include "Oscillator.h"
+#include "WaveformGenerator.h"
 
 #include <cmath>
 #include <numbers>
@@ -38,27 +39,11 @@ void Oscillator::updatePhaseIncrement()
 
 double Oscillator::generateSample() const
 {
-    constexpr double halfCycle = std::numbers::pi;
-    constexpr double maximumAmplitude = 1.0;
-
-    const double normalizedPhase = phase / halfCycle;
-
-    switch (waveform)
-    {
-    case Waveform::Sine:
-        return amplitude * std::sin(phase);
-
-    case Waveform::Square:
-        return phase < halfCycle ? amplitude : -amplitude;
-
-    case Waveform::Sawtooth:
-        return amplitude * (2.0 * normalizedPhase - maximumAmplitude);
-
-    case Waveform::Triangle:
-        return amplitude * (maximumAmplitude - 2.0 * std::abs(normalizedPhase - 1.0));
+    if (waveform == Waveform::Wavetable) {
+        return amplitude * wavetable.getSampleAtPhase(phase);
     }
 
-    return 0.0;
+    return WaveformGenerator::generate(waveform, phase, amplitude);
 }
 
 double Oscillator::nextSample()
@@ -71,4 +56,9 @@ double Oscillator::nextSample()
         phase -= 2.0 * std::numbers::pi;
 
     return sample;
+}
+
+void Oscillator::setWavetablePosition(double position)
+{
+    wavetable.setPosition(position);
 }

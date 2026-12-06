@@ -5,5 +5,6 @@ enum class Waveform
     Sine,
     Square,
     Sawtooth,
-    Triangle
+    Triangle,
+    Wavetable
 };
