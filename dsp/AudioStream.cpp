@@ -112,7 +112,7 @@ int AudioStream::audioCallback(
     // Interpret the output buffer as an array of 32-bit floating-point samples.
     auto* outputSamples = static_cast<float*>(output);
 
-    // Generate audio frames.
+    // Generate dsp frames.
     for (unsigned long i = 0; i < frameCount; ++i)
     {
         const float sample = static_cast<float>(audioStream->synthesizer.nextSample());
@@ -125,6 +125,6 @@ int AudioStream::audioCallback(
         outputSamples[rightChannelIndex] = sample;
     }
        
-    // Tell PortAudio to continue requesting audio.
+    // Tell PortAudio to continue requesting dsp.
     return paContinue;
 }

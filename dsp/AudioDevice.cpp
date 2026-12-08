@@ -15,7 +15,7 @@ void AudioDevice::listDevices()
 
     int deviceCount = Pa_GetDeviceCount();
 
-    std::cout << "Available audio devices:\n\n";
+    std::cout << "Available dsp devices:\n\n";
 
     for (int i = 0; i < deviceCount; ++i)
     {
