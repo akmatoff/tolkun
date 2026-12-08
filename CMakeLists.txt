@@ -22,12 +22,23 @@ juce_add_plugin(TolkunPlugin
         VERSION 0.1.0
 )
 
+file(GLOB_RECURSE DSP_SOURCES CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/dsp/*.cpp"
+)
+
+file(GLOB_RECURSE DSP_HEADERS CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/dsp/*.h"
+)
+
 target_sources(TolkunPlugin
         PRIVATE
         plugin/PluginProcessor.cpp
         plugin/PluginProcessor.h
         plugin/PluginEditor.cpp
         plugin/PluginEditor.h
+
+        ${DSP_SOURCES}
+        ${DSP_HEADERS}
 )
 
 target_link_libraries(TolkunPlugin

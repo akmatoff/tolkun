@@ -1,13 +1,20 @@
-//
-// Created by Azim on 12/8/2026.
-//
 
-#ifndef TOLKUN_PLUGINEDITOR_H
-#define TOLKUN_PLUGINEDITOR_H
+#pragma once
 
+#include <juce_audio_utils/juce_audio_utils.h>
+#include "PluginProcessor.h"
 
-class PluginEditor {
+class TolkunAudioProcessorEditor : public juce::AudioProcessorEditor
+{
+public:
+    explicit TolkunAudioProcessorEditor(TolkunAudioProcessor& processor);
+
+    void resized() override;
+
+private:
+    juce::MidiKeyboardComponent keyboard;
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(
+        TolkunAudioProcessorEditor
+    )
 };
-
-
-#endif //TOLKUN_PLUGINEDITOR_H

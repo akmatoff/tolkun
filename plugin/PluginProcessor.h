@@ -2,6 +2,10 @@
 #pragma once
 
 #include <juce_audio_processors/juce_audio_processors.h>
+#include <memory>
+
+#include "../dsp/Synthesizer.h"
+
 
 class TolkunAudioProcessor : public juce::AudioProcessor {
 public:
@@ -37,4 +41,14 @@ public:
 
     void getStateInformation(juce::MemoryBlock& destData) override;
     void setStateInformation(const void* data, int sizeInBytes) override;
+
+    juce::MidiKeyboardState& getKeyboardState()
+    {
+        return keyboardState;
+    }
+
+private:
+    std::unique_ptr<Synthesizer> synthesizer;
+
+    juce::MidiKeyboardState keyboardState;
 };

@@ -1,5 +1,6 @@
 
 #include "PluginProcessor.h"
+#include "PluginEditor.h"
 
 namespace juce {
     class MidiBuffer;
@@ -18,7 +19,14 @@ void TolkunAudioProcessor::prepareToPlay(
     int samplesPerBlock
 )
 {
-    // We'll initialize our synthesizer here.
+    synthesizer = std::make_unique<Synthesizer>(sampleRate);
+
+    VoiceConfig voiceConfig;
+
+    voiceConfig.oscillatorA.waveform = Waveform::Sine;
+    voiceConfig.oscillatorB.waveform = Waveform::Triangle;
+
+    synthesizer->setConfig(voiceConfig);
 }
 
 void TolkunAudioProcessor::releaseResources()
@@ -36,6 +44,7 @@ bool TolkunAudioProcessor::isBusesLayoutSupported(
         || output == juce::AudioChannelSet::stereo();
 }
 
+
 void TolkunAudioProcessor::processBlock(
     juce::AudioBuffer<float>& buffer,
     juce::MidiBuffer& midiMessages
@@ -43,16 +52,67 @@ void TolkunAudioProcessor::processBlock(
 {
     juce::ScopedNoDenormals noDenormals;
 
-    // This is an instrument, so we generate our own audio.
     buffer.clear();
 
-    // MIDI processing will go here.
+    if (!synthesizer)
+        return;
+
+    const int numSamples = buffer.getNumSamples();
+
+    keyboardState.processNextMidiBuffer(
+        midiMessages,
+        0,
+        buffer.getNumSamples(),
+        true
+    );
+
+    // Render a range of samples.
+    auto renderRange = [&](int start, int end)
+    {
+        for (int sample = start; sample < end; ++sample)
+        {
+            const auto output = static_cast<float>(
+                synthesizer->nextSample()
+            );
+
+            for (int channel = 0; channel < buffer.getNumChannels(); ++channel)
+                buffer.setSample(channel, sample, output);
+        }
+    };
+
+    int currentSample = 0;
+
+    for (const auto metadata : midiMessages)
+    {
+        const int eventSample = juce::jlimit(
+            0,
+            numSamples,
+            metadata.samplePosition
+        );
+
+        renderRange(currentSample, eventSample);
+
+        const auto& message = metadata.getMessage();
+
+        if (message.isNoteOn())
+        {
+            synthesizer->noteOn(message.getNoteNumber());
+        }
+        else if (message.isNoteOff())
+        {
+            synthesizer->noteOff(message.getNoteNumber());
+        }
+
+        currentSample = eventSample;
+    }
+
+    renderRange(currentSample, numSamples);
 }
 
 juce::AudioProcessorEditor*
 TolkunAudioProcessor::createEditor()
 {
-    return new juce::GenericAudioProcessorEditor(*this);
+    return new TolkunAudioProcessorEditor(*this);
 }
 
 bool TolkunAudioProcessor::hasEditor() const
