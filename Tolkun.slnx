@@ -1,7 +1,0 @@
-<Solution>
-  <Configurations>
-    <Platform Name="x64" />
-    <Platform Name="x86" />
-  </Configurations>
-  <Project Path="Tolkun/Tolkun.vcxproj" Id="76598882-aa1b-4a9f-9e2f-610a8c3878bb" />
-</Solution>
