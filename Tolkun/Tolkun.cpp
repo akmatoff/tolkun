@@ -13,6 +13,9 @@ int main()
 {
     AudioStream audio;
 
+    if (!audio.initSynth())
+        return 1;
+
     if (!audio.open())
         return 1;
 

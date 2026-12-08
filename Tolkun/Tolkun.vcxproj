@@ -141,22 +141,31 @@
   <ItemGroup>
     <ClCompile Include="audio\AudioDevice.cpp" />
     <ClCompile Include="audio\AudioStream.cpp" />
+    <ClCompile Include="audio\Envelope.cpp" />
     <ClCompile Include="audio\MidiController.cpp" />
     <ClCompile Include="audio\Oscillator.cpp" />
+    <ClCompile Include="audio\Synthesizer.cpp" />
+    <ClCompile Include="audio\Voice.cpp" />
     <ClCompile Include="audio\WaveformGenerator.cpp" />
     <ClCompile Include="audio\Wavetable.cpp" />
     <ClCompile Include="io\WavWriter.cpp" />
     <ClCompile Include="Tolkun.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="AudioStream.h" />
     <ClInclude Include="audio\AudioDevice.h" />
+    <ClInclude Include="audio\AudioStream.h" />
+    <ClInclude Include="audio\Envelope.h" />
+    <ClInclude Include="audio\EnvelopeConfig.h" />
+    <ClInclude Include="audio\MidiController.h" />
     <ClInclude Include="audio\Oscillator.h" />
+    <ClInclude Include="audio\OscillatorConfig.h" />
+    <ClInclude Include="audio\Synthesizer.h" />
+    <ClInclude Include="audio\Voice.h" />
+    <ClInclude Include="audio\VoiceConfig.h" />
     <ClInclude Include="audio\Waveform.h" />
     <ClInclude Include="audio\WaveformGenerator.h" />
     <ClInclude Include="audio\Wavetable.h" />
     <ClInclude Include="io\WavWriter.h" />
-    <ClInclude Include="MidiController.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

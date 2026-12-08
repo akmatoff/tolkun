@@ -1,25 +1,22 @@
 #pragma once
 
 #include <portaudio.h>
-
-#include "Oscillator.h"
-#include "Wavetable.h"
+#include "Synthesizer.h"
 
 class AudioStream
 {
 public:
+    bool initSynth();
     bool open();
     void start();
     void stop();
     void close();
-    
 
 private:
-    PaStream* stream = nullptr;
-    Oscillator oscillatorA{ 44100.0 };
-    Oscillator oscillatorB{ 44100.0 };
+    static constexpr double sampleRate = 44100.0;
 
-    Wavetable wavetable;
+    PaStream* stream = nullptr;
+    Synthesizer synthesizer{ sampleRate };
 
     static int audioCallback(
         const void* input,

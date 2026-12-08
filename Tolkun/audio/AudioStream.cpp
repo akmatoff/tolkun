@@ -1,8 +1,5 @@
 #include "AudioStream.h"
-#include "MidiController.h"
-#include "Waveform.h"
 #include <iostream>
-#include <numbers>
 
 bool AudioStream::open()
 {
@@ -35,15 +32,6 @@ bool AudioStream::open()
         deviceInfo->defaultLowOutputLatency;
     outputParameters.hostApiSpecificStreamInfo = nullptr;
 
-    oscillatorA.setFrequency(MidiController::noteToFrequency(40));
-    oscillatorA.setAmplitude(0.25);
-    oscillatorA.setWaveform(Waveform::Wavetable);
-    oscillatorA.setWavetablePosition(0.0);
-
-    oscillatorB.setFrequency(MidiController::noteToFrequency(52));
-    oscillatorB.setAmplitude(0.25);
-    oscillatorB.setWaveform(Waveform::Sine);
-
     error = Pa_OpenStream(
         &stream,
         nullptr,
@@ -65,6 +53,24 @@ bool AudioStream::open()
     }
 
     std::cout << "Audio stream opened successfully!\n";
+    return true;
+}
+
+bool AudioStream::initSynth()
+{
+    VoiceConfig config;
+
+    config.oscillatorA.waveform = Waveform::Wavetable;
+    config.oscillatorA.amplitude = 0.25;
+    config.oscillatorA.wavetablePosition = 0.0;
+
+    config.oscillatorB.waveform = Waveform::Sine;
+    config.oscillatorB.amplitude = 0.25;
+
+    synthesizer.setConfig(config);
+
+    synthesizer.noteOn(69);
+
     return true;
 }
 
@@ -109,18 +115,14 @@ int AudioStream::audioCallback(
     // Generate audio frames.
     for (unsigned long i = 0; i < frameCount; ++i)
     {
-        // Generate one sample from the oscillator.
-        float oscillatorASample = static_cast<float>(audioStream->oscillatorA.nextSample());
-        float oscillatorBSample = static_cast<float>(audioStream->oscillatorB.nextSample());
+        const float sample = static_cast<float>(audioStream->synthesizer.nextSample());
             
         // Each stereo frame contains two samples: left and right;
         const int leftChannelIndex = i * channelCount;
         const int rightChannelIndex = leftChannelIndex + 1;
 
-        const float mixedSample = oscillatorASample + oscillatorBSample;
-
-        outputSamples[leftChannelIndex] = mixedSample;
-        outputSamples[rightChannelIndex] = mixedSample;
+        outputSamples[leftChannelIndex] = sample;
+        outputSamples[rightChannelIndex] = sample;
     }
        
     // Tell PortAudio to continue requesting audio.
